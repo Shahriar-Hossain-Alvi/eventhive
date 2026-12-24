@@ -13,6 +13,7 @@ table 3
 ## Table Relationships
 
 ## ERD
+ERD Link: https://drawsql.app/teams/backend-153/diagrams/eventhive
 
 ## queries.sql Explanation
 
