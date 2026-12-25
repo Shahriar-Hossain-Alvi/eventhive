@@ -57,3 +57,23 @@ WHERE
     and e.date >= '2027-02-01 09:00:00+06'
   )
 ORDER BY e.date, event_id;
+
+
+-- Query 4 
+-- Ticket sales and revenue: Returns events with more than 2 confirmed bookings with its title,total confirmed booking count, total tickets sold and revenue. Shows the highest revenue first. If two events have the same revenue, shows the smaller event ID first.
+SELECT
+  e.id as event_id,
+  e.title as title,
+  COUNT(b.id) as confirmed_bookings,
+  SUM(b.tickets_booked) as tickets_sold,
+  SUM(b.total_price) as revenue
+FROM
+  events as e
+  JOIN bookings as b ON b.event_id = e.id
+WHERE
+  b.status = 'confirmed'
+GROUP BY
+  e.id
+HAVING
+  COUNT(e.id) > 2
+ORDER BY revenue DESC, event_id ASC;
